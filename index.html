@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora IMC</title>
+<style>
+body {
+  background-image: url(Y6T97js-dachshund-wallpaper.jpg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+#caja {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 8px;
+  border: 1px solid rgb(89, 102, 173);
+  border-radius: 5px;
+  width: 200px;
+  background-color: rgb(185, 255, 251);
+  color: rgb(0, 0, 0);
+  box-sizing: border-box;
+}
+input[type="submit"],
+input[type="button"] {
+  background: rgb(89, 102, 173);
+  color: rgb(185, 255, 251);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.label-text {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+#resultado-texto {
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  margin-top: 15px;
+  text-shadow: 0 1px 3px rgb(0, 0, 0);
+}
+</style>
+</head>
+<body>
+  <div id="caja">
+    <form id="formulario">
+      <span class="label-text">Peso (Kg)</span>
+      <input type="number" id="npeso" placeholder="Ej: 70" step="any">
+
+      <span class="label-text">Altura (m)</span>
+      <input type="number" id="naltura" placeholder="Ej: 1.75" step="any">
+
+      <input id="Calcular" type="submit" value="Calcular">
+      <input type="button" value="Resetear" id="resetBtn">
+      <h2 id="resultado-texto"></h2>
+    </form>
+  </div>
+<script>
+    const form = document.getElementById("formulario");
+const peso = document.getElementById("npeso");
+const altura = document.getElementById("naltura");
+const texto = document.getElementById("resultado-texto");
+const resetBtn = document.getElementById("resetBtn");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  let p = parseFloat(peso.value), a = parseFloat(altura.value);
+  if (isNaN(p) || isNaN(a) || a <= 0) return alert("Por favor ingresa valores válidos");
+
+  if (a > 3) a /= 100;
+  const imcNum = p / (a * a), imc = imcNum.toFixed(2);
+
+  if (imcNum < 18.5) {
+    texto.textContent = `IMC: ${imc} — Bajo peso.`;
+  } else if (imcNum < 24.9) {
+    texto.textContent = `IMC: ${imc} — Peso saludable.`;
+  } else if (imcNum < 29.9) {
+    texto.textContent = `IMC: ${imc} — Sobrepeso.`;
+  } else {
+    texto.textContent = `IMC: ${imc} — Obesidad.`;
+  }
+  texto.classList.add("fade-in");
+});
+
+resetBtn.onclick = () => {
+  peso.value = altura.value = "";
+  texto.textContent = "";
+};
+
+</script>
+</body>
+</html>
